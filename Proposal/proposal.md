@@ -23,11 +23,49 @@ FluxML tends to splits different modules into different repositories, which has 
 
 In python, magic-method mechanism plays an major role in Tensorflow Profiler. Julia also supports some black magics: meta-programming through macro and runtime dynamic instrumentation through LLVM IR, and these technologies have specific useful abstraction and implementation of utilities, like MacroTools.jl and IRTools.jl. However, existing packages still have a long way to go, when it comes to stability and power of functionality.
 
-This project will introduce a benchmark tool on the .
+This project will introduce a FluxML-specific benchmark tool used to adapt current FluxML community requirements, which contains GitHub Actions workflows triggered when PR opened, upload judgement data when related workflow running and comment functionality triggered after benchmark workflow finished. Additionally, This project will also create benchmarks for each essential repository in FluxML.
 
 TODO: ...
 
 ## Major Goal from Idea List
+
+To make my proposal clearer, this topic plans to restate the contents of the idea list and extract the core requirements.
+
+"""
+Create a benchmarking tool for the FluxML ecosystem that we can invoke on demand from PRs. This project will require previous experience with training machine learning models at a "low-level" (i.e. without the use of tools like PyTorch Lightning).
+"""
+
+* Workflows need triggered when contributor opens a PR.
+* "Demands" mentioned here perhaps means that a bot account / GitHub app installed in organization is required to act as an interface to maintainers when reviewing. 
+
+"""
+FluxML's machine learning stack is distributed across many packages, and each package is designed to function as independently as possible.
+
+This is done to maximize code-reuse across the Julia ML ecosystem.
+"""
+
+* This is the most important reason why FluxML cannot embed an event list as Pytorch and Tensorflow.
+* And there is a strong connection between julia core and dynamic instrumentation. It's unstable for IRTools.jl & MacroTools.jl to retrieve LLVM IR of a given function and then use meta-programming to define another function singleton but has the same function signature in order to wrap original function.
+
+"""
+As a result, it is challenging for us to quantitively determine the performance impact of code changes without manual testing.
+"""
+
+* Hence, an automatic tool is needed, which should support judgement in the same environment (provided by GitHub Actions) between any given commits.
+
+"""
+The goal of this project is to develop a FluxML-specific benchmarking package.
+
+The package should allow us to install specific commits of various packages across the FluxML stack, then run a benchmarking suite.
+
+The test suite will include low-level operations like convolution or simple gradient calls, as well as complete end-to-end examples like a full forward/backward pass of Metalhead.jl models.
+"""
+
+* To implement a new julia package named as "FluxBenchmarks.jl", which should support build FluxML stack by the specific reasonable version of each repository in FluxML.
+* To write test suites, which should includes low-level operations like Conv, and complete examples like ResNet in Metalhead.jl.
+* So there is an issue whether to put all the benchmark code into single repository or not. It needs more disscusion.
+  * If not, PkgBenchmark.jl and BenchmarkCI.jl DO NOT support the version which doesn't contains "benchmark/benchmarks.jl" file and "SUITE". This doesn't satisfy requirements in idea list.
+  * If so, another repository perhaps named by "FluxBenchmarksCode.jl" or another branch perhaps named by "benchmark" in "FluxBenchmarks.jl" is required.
 
 ## CV
 
@@ -49,6 +87,14 @@ TODO: ...
 
 ## Related Technologies Introduction
 
+### 1. GitHub Actions
+
+### 2. BenchmarkCI.jl and PkgBenchmark.jl
+
+### 3. GitHub Apps / GitHub Bot Account
+
+### 4. GitHub REST API and GitHub Webhook API
+
 ## Implementation Detail
 
 ## Code Snippet & Demo
@@ -65,7 +111,13 @@ TODO: ...
 
 ## Major Challenge Foreseen
 
+TODO
+
 ## Contingency
+
+Because I only introduce an example, there is still a possibility of infeasibility for this project. Here I would like to present corresponding potential solution for each challenge metioned in the above topic.
+
+TODO
 
 ## Related Work Experience
 
