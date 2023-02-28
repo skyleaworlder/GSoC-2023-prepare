@@ -49,3 +49,13 @@
 今天回家的路上突发奇想，话说 workflow 的 yaml 是不是可以到处用 env 啊？话说那些 step 的 name 是不是也可以用 env 来插值？这样的话 workflow 执行完的 hook 我再调一个查询 workflow 详细信息的 API，岂不是就拿到从触发 repo 通过 inputs 传过来的 pr id 了吗？这个明天得好好调查下。
 
 今天晚上回家写了一点点 proposal。我还是希望能在 3.21 之前把 proposal 写出来。这个时间有点紧，因为我还要做 demo 来验证自己的思路，很可能我的思路不是很正确，一定要弄出一个可行性高的方案。
+
+### 2023-02-25
+
+今天凌晨的时候参加了下这周的 weekly。和之前想的不一样，idea list 里面的 “Benchmark tool” 是一个 CI agnostic tool，我还以为只是简单地调度就可以了。这么看的话需要好好总结一下触发流水线需要的操作。也就是说现在要好好学习下 BuildKite 的使用，尤其是类似 pipeline variable 之类的 feature，看看有没有什么传参解决方案。
+
+### 2023-02-27
+
+今天有个好消息，就是我成功地写了个 GitHub app 来根据 issue comment body 来跨仓库调 workflow_dispatch，这使得我可以更加灵活地处理 GH 流水线这一侧的行为。但是还有一个问题没有解决——comment action 由于跨仓库评论，需要 PAT 而非 GITHUB_TOKEN，因此发出的评论是根据 PAT 所有人而非 bot 本身来鉴权的，也就是说发出评论的人是触发 app 的评论者，而非 bot account。
+
+晚上又看了下 BuildKite，这两天再好好学习一下。3.20 号开始提交 proposal，算下来我的时间也就是 3.4-3.5 + 3.11-3.12 + 3.18-3.19。
