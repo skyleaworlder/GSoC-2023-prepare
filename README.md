@@ -59,3 +59,11 @@
 今天有个好消息，就是我成功地写了个 GitHub app 来根据 issue comment body 来跨仓库调 workflow_dispatch，这使得我可以更加灵活地处理 GH 流水线这一侧的行为。但是还有一个问题没有解决——comment action 由于跨仓库评论，需要 PAT 而非 GITHUB_TOKEN，因此发出的评论是根据 PAT 所有人而非 bot 本身来鉴权的，也就是说发出评论的人是触发 app 的评论者，而非 bot account。
 
 晚上又看了下 BuildKite，这两天再好好学习一下。3.20 号开始提交 proposal，算下来我的时间也就是 3.4-3.5 + 3.11-3.12 + 3.18-3.19。
+
+### 2023-03-03
+
+前天和昨天简单用 julia 连了几个 BuildKite 的 REST API。不得不说 GitHub.jl 的作者真是不错，看代码我学到了很多东西。
+
+今天主要是又写了一部分 proposal —— continued involvement，workplan 和 contingency 部分。算是又糊完了其中不小的篇幅。
+
+另外，今天是[上次](#2023-02-27)所说的写 proposal 的剩余时间段中的第一段。感觉要写的东西逐渐成型，今天下午给 mentor 在 slack 发了我的一些问题，明天再看看有没有回复。如果得到的回复是比较肯定的答案，那我觉得 proposal 的 implementation detail 也可以着手落笔了！并且这样的话，我的 workplan 就算没有白写。（毕竟现在什么都还不确定，只能说是搭个架子）

@@ -77,7 +77,7 @@ The test suite will include low-level operations like convolution or simple grad
     * I got National Scholarship in 2020. (Top 0.2% national-wide)
   * Fudan Univ. SE Lab (2022-2025 expected)
     * I am advised by Zhen Dong.
-* Experience:
+* Internship:
   * Bytedance Inc. DevOps engineer
     * I developed functionalities of pipeline and template in DevOps platform.
   * Honor Device Inc. Solution engineer
@@ -105,19 +105,48 @@ The test suite will include low-level operations like convolution or simple grad
 
 ## Workplan
 
-## Continued Involvement
+### 1. Community Bonding Period (May 4th - May 28th)
 
-## Personal Interest: build well-designed system for developers
+* Learn more about FluxML history and original infrastructure.
+* Discuss project implementation and expected representation with Mentors more precisely and deeply.
+* Spend more time and spirit on documentation. Figure out one feasible solution to fulfill project expectations.
+* Acquire permissions of project related repositories and continue to write code to access open APIs of GitHub and BuildKite successfully.
+* Continue to attend FluxML-Community-Call-Minutes.
+
+### 2. Code Phase 1 (May 29th - Jul 10th)
+
+|Week|Tasks|Targets|
+| :-: | :-: | :-: |
+| Week 1-2 (May 29th - Jun 11th) | Initialize benchmark code repository. Develop functionality of benchmark code loading. | A benchmark code repository. |
+| Week 3-4 (Jun 12th - Jun 25th) | Develop functionality of dependency installation and running benchmark group.  | FluxBenchmarks.jl supports dependencies specified. |
+| Week 5-6 (Jun 25th - Jul 10th) | Polish code and export judgement reports into widely applicable format. | Judgement reports. |
+
+### 3. Code Phase 2 (Jul 14th - Aug 21st)
+
+|Week|Tasks|Targets|
+| :-: | :-: | :-: |
+| Week 7-8 (Jul 14th - Jul 27th) | Write workflow / pipeline definitions. Perhaps need to implement new BuildKite plugin. Listen to issue comment event and trigger workflows by workflow_dispatch. | Available workflows / pipelines. |
+| Week 9-10 (Jul 28th - Aug 10th) | Use BuildKite webhook to listen build.finished event and utilize action with comment ability. | Detect workflows / pipelines finished event correctly. |
+| Week 11 (Aug 11st - Aug 21st) | Display benchmark results. Re-comment original PR thread. | Multiple ways to display benchmark results. |
+| Week 12 (Aug 22nd - Aug 28th) | Fix bugs. Add the inadequate functionalities. Make up the documents ||
+
+## Continued Involvement: build well-designed system for developers
+
+In this chapter, I would like to introduce myself to you. At present, I'm a graduate student in Software Engineering Lab of Fudan University. Although I just have been coding for five years, I view "building systems for developers with well-designed architecture" as my own mission and hold a firm belief that software engineering is the fastest way to enable the evolution of programmers.
+
+Briefly, it's okay to develop a tool for ordinary people; but developing a tool for develoeprs will bring much more sense of accomplishment for me.
 
 ## Major Challenge Foreseen
 
-TODO
+* WebHook might be not the most suitable way for FluxML community.
 
 ## Contingency
 
-Because I only introduce an example, there is still a possibility of infeasibility for this project. Here I would like to present corresponding potential solution for each challenge metioned in the above topic.
+Because I only introduce some code snippets in this proposal, there is still a possibility of infeasibility for this project. Here I would like to present corresponding potential solution for each challenge metioned in the above topic.
 
-TODO
+* Problems about GitHub Actions: Now I'm familiar with GitHub API Docs. This project would have a strong connection with "Issue comments" and "Workflows" events, which are documented in [Issue comments docs](https://docs.github.com/en/rest/issues/comments?apiVersion=2022-11-28) [Workflows docs](https://docs.github.com/en/rest/actions/workflows?apiVersion=2022-11-28).
+* Problems about BuildKite: Now I'm also familiar with BuildKite API to some extent. This project would have a connection with "Build", which is well-documented in [Builds API](https://buildkite.com/docs/apis/rest-api/builds).
+* Problems about WebHook: In the current foreseenable development process, WebHook might be an important part to improve the user-friendiness of application on GitHub. I would read the following documents: [GitHub WebHooks | WebHook Events and Payloads](https://docs.github.com/en/webhooks-and-events/webhooks/webhook-events-and-payloads) and [BuildKite WebHook | Build Events](https://buildkite.com/docs/apis/webhooks/build-events).
 
 ## Related Work Experience
 
@@ -140,14 +169,14 @@ TODO
 
 * Julia (I don't know how much I have mastered)
 * GitHub Actions (Expert to some extent)
-* Git (Expert to some extent)
+* Git (Expert to some extent: [My GitHub Profile](https://github.com/skyleaworlder))
 * Yaml (Intermediate)
 * TypeScript / Node.js (https://github.com/skyleaworlder/MySQL-Diff)
-* In fact, I can use various programming languages, from lisp (FP) to ruby (OOP totally), from Java (static & strong typing), C++ (static & weak typing), Python (dynamic & strong typing) and JavaScript (dynamic & weak typing) and from Go (interface-oriented), Scala (multi-paradigm) and so on.
+* In fact, I can use various programming languages, from lisp (FP) to ruby (OOP totally), from Java (static & strong typing), C++ (static & weak typing), Python (dynamic & strong typing) to JavaScript (dynamic & weak typing) and from Go (interface-oriented) to Scala (multi-paradigm) and so on.
 
 ## Availability
 
-I do not have other time-consuming jobs during my GSoC phase. I'll devote more than at least 21 hours per week. And I'm not in the habit of going out during weekends, playing around with friends and spending lots of time on games and short-video platforms. (Yes, there is no TikTok, Ins, Twitter, Bilibili, games and any other apps on my smart phone.) If time is still not enough, I hold a belief that time is like a sponge, there will always be a squeeze.
+I do not have other time-consuming jobs during my GSoC phase. I'll devote more than at least 21 hours per week. And I'm not in the habit of going out during weekends, playing around with friends and spending lots of time on games and short-video platforms. (Yes, there is no TikTok, Ins, Twitter, Bilibili, games and any other apps on my smart phone.) If time is still not enough, I think that time is like a sponge, there will always be a squeeze.
 
 ## Future Plan
 
