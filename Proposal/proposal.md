@@ -15,17 +15,17 @@ skyleaworlder@outlook.com
 
 FluxML is a deep learning stack written in 100% julia code, which aims to provide high-speed and light-weight abstraction of GPU, auto-differentiation and deep learning model composites.
 
-Due to 100% julia code in all essential repositories (e.g. Flux.jl, NNlib.jl, Zygote.jl, etc.) and good adherence to julia's best-practice and design patterns, FluxML does provide well-designed APIs for julia developers and own enough performance on model training. However, FluxML might have to overcome some difficuties in profiling, which is precisely because of aforementioned "strong" points.
+In other deep learning frameworks, like Pytorch and Tensorflow, written in C++ as core and Python as user interface, most of them have already implemented their benchmark or profile system:
 
-In other deep learning framework, like Pytorch and Tensorflow, written in C++ as core and Python as interface, most of them tend to make full use of object-oriented features and put all of the code into single repository, which makes the profile system access required data more easily, from calculation of the gradient to execution of high-level layers. (Both Pytorch and Tensorflow implement an event list in their own system, which is able to receive events sent from the hook functions corresponding to the locations before and after important operations)
+* Python provides powerful language features. Almost all of the current deep learning frameworks written in Python tend to make full use of object-oriented and some other language features. (e.g. magic-method mechanism plays an major role in Tensorflow Profiler)
+* Other frameworks tend to use single repository, which makes the profile system much easier to access required data, from calculation of the gradient to execution of high-level layers. (Both Pytorch and Tensorflow implement an event list in their own system, which is able to receive events sent from the hook functions corresponding to the locations before and after important operations)
 
-FluxML tends to splits different modules into different repositories, which has benefit on code reuse across Julia ML ecosystem, rather than FluxML only. Without "mono-repo" architecture, the complexity of benchmark system design has increased rapidly.
+Due to 100% julia code in all essential repositories (e.g. Flux.jl, NNlib.jl, Zygote.jl, etc.) and good adherence to julia's best-practice and design patterns, FluxML does provide well-designed APIs for julia developers and own enough performance on model training. However, FluxML might have to overcome some difficulties in profiling, which is precisely because of aforementioned advantages:
 
-In python, magic-method mechanism plays an major role in Tensorflow Profiler. Julia also supports some black magics: meta-programming through macro and runtime dynamic instrumentation through LLVM IR, and these technologies have specific useful abstraction and implementation of utilities, like MacroTools.jl and IRTools.jl. However, existing packages still have a long way to go, when it comes to stability and power of functionality.
+* FluxML tends to split different layers of deep learning framework into different repositories, which has benefit on code reuse across Julia ML ecosystem, rather than FluxML only. Without "mono-repo" architecture, the complexity of benchmark system design has increased rapidly.
+* Julia also supports some black magics: meta-programming through macro and runtime dynamic instrumentation through LLVM IR, and these technologies have specific useful abstraction and implementation of utilities, like MacroTools.jl and IRTools.jl. However, existing packages still have a long way to go, when it comes to stability and power of functionality.
 
-This project will introduce a FluxML-specific benchmark tool used to adapt current FluxML community requirements, which contains GitHub Actions workflows triggered when PR opened, upload judgement data when related workflow running and comment functionality triggered after benchmark workflow finished. Additionally, This project will also create benchmarks for each essential repository in FluxML.
-
-TODO: ...
+This proposal will introduce a FluxML-specific benchmark tool used to adapt current FluxML community requirements, which contains GitHub Actions workflows triggered when PR opened, upload judgment data when related workflow running and comment functionality triggered after benchmark workflow finished. Additionally, This project will also create benchmarks for each essential repository in FluxML.
 
 ## Major Goal from Idea List
 
@@ -128,7 +128,14 @@ The test suite will include low-level operations like convolution or simple grad
 | Week 7-8 (Jul 14th - Jul 27th) | Write workflow / pipeline definitions. Perhaps need to implement new BuildKite plugin. Listen to issue comment event and trigger workflows by workflow_dispatch. | Available workflows / pipelines. |
 | Week 9-10 (Jul 28th - Aug 10th) | Use BuildKite webhook to listen build.finished event and utilize action with comment ability. | Detect workflows / pipelines finished event correctly. |
 | Week 11 (Aug 11st - Aug 21st) | Display benchmark results. Re-comment original PR thread. | Multiple ways to display benchmark results. |
-| Week 12 (Aug 22nd - Aug 28th) | Fix bugs. Add the inadequate functionalities. Make up the documents ||
+
+### 4. The Last Week (Aug 21st - Aug 28th)
+
+At the last week, I hope I would have already finished all of the coding. But to be safe, there might be some unexpected cases which would make a significant impact. So this week I plan to put the **maximum** focus on the project.
+
+* Fix bugs and process unexpected behaviors.
+* Add the inadequate functionalities.
+* Make up the documents.
 
 ## Continued Involvement: build well-designed system for developers
 
@@ -138,15 +145,19 @@ Briefly, it's okay to develop a tool for ordinary people; but developing a tool 
 
 ## Major Challenge Foreseen
 
-* WebHook might be not the most suitable way for FluxML community.
+* WebHook might be not the most suitable way for FluxML community, because of the lack of servers.
+* Designing a good benchmark tool for a specific scene is still a challenge:
+  * Error process should be considered comprehensively.
+  * Tradeoff between technology and design is everywhere.
 
 ## Contingency
 
-Because I only introduce some code snippets in this proposal, there is still a possibility of infeasibility for this project. Here I would like to present corresponding potential solution for each challenge metioned in the above topic.
+Because I only introduce some code snippets in this proposal, there is still a possibility of infeasibility for this project. Here I would like to present corresponding potential solution for each challenge mentioned in the above topic.
 
 * Problems about GitHub Actions: Now I'm familiar with GitHub API Docs. This project would have a strong connection with "Issue comments" and "Workflows" events, which are documented in [Issue comments docs](https://docs.github.com/en/rest/issues/comments?apiVersion=2022-11-28) [Workflows docs](https://docs.github.com/en/rest/actions/workflows?apiVersion=2022-11-28).
 * Problems about BuildKite: Now I'm also familiar with BuildKite API to some extent. This project would have a connection with "Build", which is well-documented in [Builds API](https://buildkite.com/docs/apis/rest-api/builds).
 * Problems about WebHook: In the current foreseenable development process, WebHook might be an important part to improve the user-friendiness of application on GitHub. I would read the following documents: [GitHub WebHooks | WebHook Events and Payloads](https://docs.github.com/en/webhooks-and-events/webhooks/webhook-events-and-payloads) and [BuildKite WebHook | Build Events](https://buildkite.com/docs/apis/webhooks/build-events).
+* Another implementation: I'm familiar with GitHub workflow_dispatch, which is a potential substitute.
 
 ## Related Work Experience
 

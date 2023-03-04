@@ -67,3 +67,15 @@
 今天主要是又写了一部分 proposal —— continued involvement，workplan 和 contingency 部分。算是又糊完了其中不小的篇幅。
 
 另外，今天是[上次](#2023-02-27)所说的写 proposal 的剩余时间段中的第一段。感觉要写的东西逐渐成型，今天下午给 mentor 在 slack 发了我的一些问题，明天再看看有没有回复。如果得到的回复是比较肯定的答案，那我觉得 proposal 的 implementation detail 也可以着手落笔了！并且这样的话，我的 workplan 就算没有白写。（毕竟现在什么都还不确定，只能说是搭个架子）
+
+### 2023-03-04
+
+今天把之前写的 proposal 往 google docs 上面誊了一下。proposal 的写作周期拉得有些长，可能最后还要统一改一下，不知道未来有没有时间。
+
+我想未来一周内我要再努点力，好好调研下相关代码，尤其是 “PkgBenchmark.jl / BenchmarkCI.jl” 以及 “GPU speed center / TaylorDiff.jl” 对数据的 upload 还有 “FluxBench.jl 和 FluxML 中的测试”。总结起来也就是：
+
+* 项目的最终形式：如何构造成一个工具；
+* 项目的输出；
+* 项目使用的内容。
+
+很有可能 issue re-comment 是不必要的。这些都要尽可能在 3.10 前准备好，以便在 meeting 上面问。
