@@ -140,4 +140,13 @@
 这两天开始考虑之前没有想明白的地方，就是这个 benchamrk 的 code 到底该怎么组织。今天思考的具体细节看 [2023-05-27](Solution/2023-05-07.md)。我看了下 scikit-learn 的。他们是用 asv，这个东西是 python 的，julia 这边用不了。但等到 push 到 JuliaGPU Center 的话也大同小异。
 
 * 按照 scikit-learn 思想的话，也就是为每个 FluxML 的仓库写一个 *.jl。但是这样的问题在于没有办法形成坐标系；
-* 
+
+### 2023-05-09
+
+最近两天在看 Functors / Optimisers / OneHotArrays 这三个小仓库。不得不说 Julia 这语言的表达能力就是强，Base 里面提供的东西就是多，OneHotArrays 里面这个 find_val 居然可以这么实现？
+
+接下来说点对于这三个仓库的看法：
+
+* Functors 应该没必要做 benchmark，其核心就是一个 functors 和 @functor。
+* Optimisers 今天咨询了一下 Kyle，他说是由于历史原因才导致在 Flux.jl 也有实现。那我个人感觉只要测 Optimisers 里面的实现就可以了。
+* OneHotArrays 不必多说，只需要测 onehot / onehotbatch / onecold 就可以了。
