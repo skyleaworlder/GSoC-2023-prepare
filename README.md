@@ -10,23 +10,36 @@
 * ~~FEBRUARY 23, 2023 2:00 AM
     Accepted Orgs Announced
     Future phase~~
-* MARCH 21, 2023 2:00 AM
+* ~~MARCH 21, 2023 2:00 AM
     Contributor Proposals Open
-    Future phase
-* APRIL 05, 2023 2:00 AM
+    Future phase~~
+* ~~APRIL 05, 2023 2:00 AM
     Proposal Deadline
-    Future phase
-* APRIL 28, 2023 2:00 AM
+    Future phase~~
+* ~~APRIL 28, 2023 2:00 AM
     Proposal Ranking Deadline
-    Future phase
-* MAY 03, 2023 11:00 PM
+    Future phase~~
+* ~~MAY 03, 2023 11:00 PM
     Slot Allocation Deadline
-    Future phase
-* MAY 04, 2023 2:00 AM
+    Future phase~~
+* ~~MAY 04, 2023 2:00 AM
     Projects Announced to Orgs
-    Future phase
-* MAY 05, 2023 2:00 AM
-    Accepted Projects Announced
+    Future phase~~
+* ~~MAY 05, 2023 2:00 AM
+    Accepted Projects Announced~~
+* May 29
+    Coding officially begins!
+* July 10 - 18:00 UTC
+    Mentors and GSoC contributors can begin submitting midterm evaluations
+* July 14 - 18:00 UTC
+    Midterm evaluation deadline (standard coding period)
+* July 14 - August 21
+    Work Period | GSoC contributors work on their project with guidance from Mentors
+* August 21 - 28 - 18:00 UTC
+    Final week: GSoC contributors submit their final work product and their final mentor evaluation (standard coding period)
+* August 28 - September 4 - 18:00 UTC
+    Mentors submit final GSoC contributor evaluations (standard coding period)
+
 
 5.29 正式开始，8.28 正式结束，3 个月整，350 小时意味着每天 3.8 个小时，按道理说这对我来说几乎是不可能的。如果放开到 5.4，那平均下来也需要 3 个小时。
 
@@ -97,3 +110,34 @@
 今天测试了一下 develop，发现这个功能就是个废物。感觉不如 add。不过拖 develop 拉胯之福，我想明白了设计方案，感觉可以开写了。另外今天还调研了一下 BuildKite，发现确实不能用 GitHub 的 event 去触发。
 
 回房间之后我关于 event 发了些消息给 mentor，他说 BuildKite 那边不着急做也可以，那我是非常高兴的了。这么说，proposal 理论上可以马上写完了。我这两天一定要尽快冲一波！
+
+### 2023-03-15
+
+这三天疯狂写 Proposal，本来我说我没什么时间的，结果反而写得飞快。
+
+前几天我把我的 draft 给了 Brain 和 Kyle 看，然后说未来如果有大的改动会在 slack 上面同步，结果这几天我每天都写一些 implementation 部分。所以我每天都在 slack 上骚扰他们哈哈哈。
+
+### 2023-03-17
+
+我的 proposal 写的差不多了，Kyle 今天浏览了几乎全文，并且修改了 introduction 部分的不少语法错误（其实主要是定冠词和术语）。我计划明后两天好好读一读自己的 proposal，说真的，我自己都还没有完整地读下来一遍。现在 proposal 已经差不多 40 页 Google Docs 了。
+
+### 2023-03-27
+
+03-21 是提交 proposal 的第一天，我准时地把 proposal 正式地交给 Brain 和 Kyle 阅读。Brain 说：“Looks really good!”，到了今天，Kyle 也说：“everything looks good to me”。
+
+### 2023-04-07
+
+今天是 FluxML 的双周会时间，我上线去问 Kyle 有没有什么要修改的。可惜我英语不是很好，我听到 Kyle 貌似说了句："I've never seen a proposal like yours." 早知道当时应该录音下来慢慢听的，或许稳了吗？我感觉应该是吧？
+
+之前咨询过一位 GSoC'22 FluxML 的选手，他说他当时就觉得自己稳了，因为他在还没有公布人选前已经开始做很多事情了。我这个项目是需要另起一个仓库，所以没法提前做，但我寻思我应该至少过了 org 这一关，主要还是看 Google 那边怎么处理吧。
+
+### 2023-05-06
+
+泪目了，被选上了。
+
+### 2023-05-07
+
+这两天开始考虑之前没有想明白的地方，就是这个 benchamrk 的 code 到底该怎么组织。今天思考的具体细节看 [2023-05-27](Solution/2023-05-07.md)。我看了下 scikit-learn 的。他们是用 asv，这个东西是 python 的，julia 这边用不了。但等到 push 到 JuliaGPU Center 的话也大同小异。
+
+* 按照 scikit-learn 思想的话，也就是为每个 FluxML 的仓库写一个 *.jl。但是这样的问题在于没有办法形成坐标系；
+* 
